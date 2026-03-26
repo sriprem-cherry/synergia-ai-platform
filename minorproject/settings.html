@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - SynergiaAI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-brain brand-icon"></i>
+                <span class="brand-text">Synergia<span style="font-weight: 400; opacity: 0.9;">AI</span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+                </a>
+                <a href="schedule.html" class="nav-link">
+                    <i class="fa-solid fa-calendar-alt"></i>
+                    Study Schedule
+                </a>
+                <a href="performance.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Analytics
+                </a>
+                <a href="settings.html" class="nav-link active">
+                    <i class="fa-solid fa-cog"></i>
+                    Settings
+                </a>
+            </nav>
+            
+            <div style="margin-top: auto;">
+                <a href="index.html" class="nav-link text-danger" style="color: var(--danger-color);">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="d-flex align-center gap-3">
+                    <button class="mobile-nav-toggle" id="mobileNavToggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 style="font-size: 1.5rem; margin-bottom: 0;">Settings</h1>
+                        <p style="margin: 0; font-size: 0.875rem;">Manage your profile and platform preferences.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                    <div class="profile-dropdown">
+                        <div class="avatar">A</div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="card" style="max-width: 800px;">
+                <h3 class="mb-4 border-bottom pb-2" style="border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">Profile Information</h3>
+                
+                <form onsubmit="event.preventDefault(); alert('Profile updated!');">
+                    <div style="display: flex; gap: 2rem; align-items: flex-start; margin-bottom: 2rem;">
+                        <div style="text-align: center;">
+                            <div class="avatar" style="width: 100px; height: 100px; font-size: 2.5rem; margin-bottom: 1rem;">A</div>
+                            <button type="button" class="btn" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); font-size: 0.875rem;">Change Photo</button>
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" value="Alex Smith">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" value="alex@student.edu">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Course / Major</label>
+                                <input type="text" class="form-control" value="B.Tech Computer Science">
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="mb-4 mt-4 pt-4 border-top" style="border-top: 1px solid var(--border-color); padding-top: 2rem;">Notification Preferences</h3>
+                    
+                    <div class="form-group d-flex justify-between align-center">
+                        <div>
+                            <span style="font-weight: 500; display: block;">Study Reminders</span>
+                            <span style="color: var(--text-secondary); font-size: 0.875rem;">Get notified 15 minutes before study sessions</span>
+                        </div>
+                        <input type="checkbox" checked style="width: 20px; height: 20px;">
+                    </div>
+                    
+                    <div class="form-group d-flex justify-between align-center mt-3">
+                        <div>
+                            <span style="font-weight: 500; display: block;">Weekly Performance Digest</span>
+                            <span style="color: var(--text-secondary); font-size: 0.875rem;">Receive an email with your weekly summary</span>
+                        </div>
+                        <input type="checkbox" checked style="width: 20px; height: 20px;">
+                    </div>
+
+                    <div class="d-flex justify-between align-center gap-3 mt-4" style="margin-top: 3rem;">
+                        <button type="button" class="btn text-danger" style="background: rgba(239, 68, 68, 0.1); color: var(--danger-color);">Delete Account</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        const mobileNavToggle = document.getElementById('mobileNavToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        if (mobileNavToggle && sidebar) {
+            mobileNavToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>
