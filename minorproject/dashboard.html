@@ -13,6 +13,8 @@
     
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/dashboard.css">
+    <!-- Chatbot Styles -->
+    <link rel="stylesheet" href="assets/css/chatbot.css">
 </head>
 <body>
 
@@ -45,7 +47,7 @@
             </nav>
             
             <div style="margin-top: auto;">
-                <a href="index.html" class="nav-link text-danger" style="color: var(--danger-color);">
+                <a href="login.html" class="nav-link text-danger" style="color: var(--danger-color);">
                     <i class="fa-solid fa-sign-out-alt"></i>
                     Logout
                 </a>
@@ -84,6 +86,32 @@
                     </div>
                 </div>
             </header>
+
+            <!-- Pomodoro Timer Section -->
+            <section class="card mb-4 mt-4" id="pomodoro-timer" style="background: linear-gradient(135deg, var(--surface-color), rgba(59, 130, 246, 0.05)); border: 1px solid var(--primary-color); display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; flex-wrap: wrap; gap: 1rem;">
+                <div class="d-flex align-center gap-4">
+                    <div style="font-size: 3rem; color: var(--primary-color); transition: color 0.3s;" id="pomodoro-icon">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <div>
+                        <h2 style="margin: 0; font-size: 1.5rem;" id="pomodoro-status">Focus Mode</h2>
+                        <p style="margin: 0; color: var(--text-secondary);" id="pomodoro-subtitle">Stay focused and productive.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-center gap-4" style="flex-wrap: wrap;">
+                    <div style="font-size: 4rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; color: var(--text-primary);" id="pomodoro-time">
+                        25:00
+                    </div>
+                    <div class="d-flex" style="flex-direction: column; gap: 0.5rem;">
+                        <button class="btn btn-primary" id="pomodoro-start" style="width: 120px;"><i class="fa-solid fa-play mr-2"></i> Start</button>
+                        <div class="d-flex gap-2">
+                            <button class="btn" id="pomodoro-pause" style="padding: 0.5rem; flex: 1; color: var(--text-secondary); background: var(--bg-color); border: 1px solid var(--border-color);"><i class="fa-solid fa-pause"></i> Pause</button>
+                            <button class="btn" id="pomodoro-reset" style="padding: 0.5rem; flex: 1; color: var(--text-secondary); background: var(--bg-color); border: 1px solid var(--border-color);"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <!-- Overview Grid -->
             <section class="overview-grid">
@@ -176,30 +204,91 @@
                 </div>
             </section>
 
-            <!-- Today's Schedule List -->
-            <section class="card">
-                <h3 class="mb-4">Today's Schedule</h3>
-                <div class="list-group">
-                    <div class="list-item" style="border-left: 4px solid var(--primary-color);">
-                        <div style="width: 80px; flex-shrink: 0; font-weight: 600;">09:00 AM</div>
-                        <div class="list-item-content">
-                            <h4>Database Management Systems</h4>
-                            <p>Lecture Room 102</p>
+            <!-- Bottom Section Grid -->
+            <section class="content-grid">
+                <!-- Today's Schedule List -->
+                <div class="card">
+                    <h3 class="mb-4">Today's Schedule</h3>
+                    <div class="list-group">
+                        <div class="list-item" style="border-left: 4px solid var(--primary-color);">
+                            <div style="width: 80px; flex-shrink: 0; font-weight: 600;">09:00 AM</div>
+                            <div class="list-item-content">
+                                <h4>Database Management Systems</h4>
+                                <p>Lecture Room 102</p>
+                            </div>
+                        </div>
+                        <div class="list-item" style="border-left: 4px solid var(--warning-color);">
+                            <div style="width: 80px; flex-shrink: 0; font-weight: 600;">11:30 AM</div>
+                            <div class="list-item-content">
+                                <h4>Mathematics IV</h4>
+                                <p>Lecture Room 205</p>
+                            </div>
+                        </div>
+                        <div class="list-item" style="border-left: 4px solid var(--success-color);">
+                            <div style="width: 80px; flex-shrink: 0; font-weight: 600;">02:00 PM</div>
+                            <div class="list-item-content">
+                                <h4>Web Development Lab</h4>
+                                <p>Computer Center Lab 3</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="list-item" style="border-left: 4px solid var(--warning-color);">
-                        <div style="width: 80px; flex-shrink: 0; font-weight: 600;">11:30 AM</div>
-                        <div class="list-item-content">
-                            <h4>Mathematics IV</h4>
-                            <p>Lecture Room 205</p>
-                        </div>
+                </div>
+
+                <!-- Interactive Task Manager -->
+                <div class="card" id="task-manager-card">
+                    <div class="d-flex justify-between align-center mb-4">
+                        <h3 style="margin: 0;">Task Manager</h3>
+                        <span class="badge" style="background: rgba(16, 185, 129, 0.1); color: var(--success-color);" id="task-counter">0/0 Done</span>
                     </div>
-                    <div class="list-item" style="border-left: 4px solid var(--success-color);">
-                        <div style="width: 80px; flex-shrink: 0; font-weight: 600;">02:00 PM</div>
-                        <div class="list-item-content">
-                            <h4>Web Development Lab</h4>
-                            <p>Computer Center Lab 3</p>
-                        </div>
+                    
+                    <div class="d-flex gap-2 mb-3">
+                        <input type="text" id="new-task-input" class="form-control" placeholder="Add a new task..." style="flex: 1;" onkeypress="if(event.key === 'Enter') document.getElementById('add-task-btn').click()">
+                        <button class="btn btn-primary" id="add-task-btn" style="padding: 0.5rem 1rem;"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+
+                    <ul id="task-list" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; max-height: 250px; overflow-y: auto;">
+                        <!-- JS injected tasks here -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- CGPA Calculator Section -->
+            <section class="card mb-4 mt-4" id="cgpa-calculator">
+                <div class="d-flex justify-between align-center mb-4">
+                    <h3 style="margin:0;">SGPA / CGPA Calculator</h3>
+                    <span class="badge" style="background: rgba(16, 185, 129, 0.1); color: var(--success-color);">10-Point Scale</span>
+                </div>
+                
+                <div class="table-responsive">
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 1rem; text-align: left;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 0.75rem; border-bottom: 2px solid var(--border-color); color: var(--text-secondary); font-weight: 500;">Subject (Optional)</th>
+                                <th style="padding: 0.75rem; border-bottom: 2px solid var(--border-color); color: var(--text-secondary); font-weight: 500; width: 100px;">Credits</th>
+                                <th style="padding: 0.75rem; border-bottom: 2px solid var(--border-color); color: var(--text-secondary); font-weight: 500; width: 120px;">Grade</th>
+                                <th style="padding: 0.75rem; border-bottom: 2px solid var(--border-color); width: 50px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cgpa-body">
+                            <!-- JS populated rows here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="d-flex gap-3 mt-3">
+                    <button type="button" id="add-subject-btn" class="btn" style="background: var(--bg-color); border: 1px dashed var(--border-color); color: var(--text-primary);">
+                        <i class="fa-solid fa-plus mr-2"></i> Add Subject
+                    </button>
+                    <button type="button" id="calc-cgpa-btn" class="btn btn-primary">
+                        Calculate GPA <i class="fa-solid fa-graduation-cap ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- Result Area -->
+                <div id="cgpa-result" style="display: none; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <div class="d-flex justify-between align-center">
+                        <span style="font-weight: 600; font-size: 1.1rem;">Your Semester GPA</span>
+                        <h2 id="final-cgpa" style="margin: 0; color: var(--primary-color); font-size: 2.5rem; font-weight: 700;">0.00</h2>
                     </div>
                 </div>
             </section>
@@ -211,5 +300,10 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/todo.js"></script>
+    <script src="assets/js/cgpa.js"></script>
+    <script src="assets/js/pomodoro.js"></script>
+    <!-- Chatbot Script -->
+    <script src="assets/js/chatbot.js"></script>
 </body>
 </html>

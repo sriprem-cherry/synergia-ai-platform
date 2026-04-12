@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ---- Sidebar Active Link Logic ----
     // For marking current page active in sidebar (if we are in dashboard pages)
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    const currentPath = window.location.pathname.split('/').pop() || 'login.html';
     const navLinks = document.querySelectorAll('.nav-link');
     
     navLinks.forEach(link => {
